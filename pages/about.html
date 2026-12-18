@@ -1,0 +1,461 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Merry Moments 2026</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f5ed;
+            color: #183d2d;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+        .header {
+            background: #103b2c;
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #d6ad55;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #e6bd66;
+        }
+
+        .logo small {
+            color: #e6bd66;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e6bd66;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 430px;
+            padding: 100px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background:
+                radial-gradient(circle at top right, #367052, transparent 45%),
+                linear-gradient(135deg, #092e22, #14583d);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .eyebrow {
+            color: #e6bd66;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #e6bd66;
+        }
+
+        .hero p {
+            color: #e5eee8;
+            font-size: 17px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* STORY */
+        .story {
+            max-width: 1100px;
+            margin: auto;
+            padding: 85px 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .story-label {
+            color: #b58b35;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .story h2 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin: 15px 0 20px;
+        }
+
+        .story p {
+            color: #64736a;
+            margin-bottom: 15px;
+        }
+
+        .story-card {
+            background: #123e2e;
+            color: white;
+            padding: 45px 35px;
+            border-radius: 18px;
+            border-bottom: 5px solid #d6ad55;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .story-card .icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .story-card h3 {
+            color: #e6bd66;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .story-card p {
+            color: #e1eae4;
+        }
+
+        /* FEATURES */
+        .features-section {
+            background: #edf0e8;
+            padding: 85px 25px;
+            text-align: center;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #68756c;
+        }
+
+        .features-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            border-bottom: 4px solid #d6ad55;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .feature .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #174632;
+        }
+
+        .feature p {
+            color: #69756c;
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #103b2c, #1b6144);
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #e0e9e2;
+            margin-bottom: 28px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: #e6bd66;
+            color: #173b2c;
+            padding: 13px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta a:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #08271d;
+            color: #cbd9d0;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #e6bd66;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+                padding: 60px 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 20px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .story h2,
+            .section-heading h2,
+            .cta h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+        <div class="navbar">
+            <a href="../index.html" class="logo">
+                Merry<span>Moments</span><small>2026</small>
+            </a>
+
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="wishes.html">Wishes</a>
+                <a href="create.html">Create Greeting</a>
+                <a href="about.html" class="active">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Welcome to Merry Moments 2026</div>
+
+            <h1>
+                Sharing Joy,<br>
+                <span>One Greeting</span> at a Time.
+            </h1>
+
+            <p>
+                Christmas is more than a celebration. It is a season of love,
+                kindness, gratitude and unforgettable memories.
+                We are here to help you share those moments.
+            </p>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="story">
+
+        <div>
+            <div class="story-label">Our Story</div>
+
+            <h2>A Little Platform With A Big Purpose.</h2>
+
+            <p>
+                Merry Moments 2026 was created to make sharing Christmas
+                and New Year wishes easier, more creative and more meaningful.
+            </p>
+
+            <p>
+                We believe a simple greeting can brighten someone's day,
+                strengthen friendships and remind people that they are loved
+                and appreciated.
+            </p>
+
+            <p>
+                Whether you are sending a message to family, friends,
+                classmates or someone special, Merry Moments gives you
+                a place to express your feelings.
+            </p>
+        </div>
+
+        <div class="story-card">
+            <div class="icon">🎄</div>
+            <h3>The Spirit of Christmas</h3>
+            <p>
+                Love. Peace. Giving. Happiness.
+                These are the little things that make the Christmas season special.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- WHAT WE OFFER -->
+    <section class="features-section">
+
+        <div class="section-heading">
+            <div class="story-label">Explore Merry Moments</div>
+            <h2>What You Can Do Here</h2>
+            <p>
+                Everything you need to make your holiday greetings
+                more memorable.
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <div class="icon">💌</div>
+                <h3>Christmas Wishes</h3>
+                <p>
+                    Explore beautiful Christmas and New Year messages
+                    that you can share with the people who matter.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🎨</div>
+                <h3>Create Greetings</h3>
+                <p>
+                    Personalize your own greeting cards with names,
+                    messages and beautiful designs.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🎁</div>
+                <h3>Share Happiness</h3>
+                <p>
+                    Send your greetings to friends and family
+                    and spread the joy of the season.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+        <h2>Make Someone Smile Today.</h2>
+
+        <p>
+            Your next beautiful Christmas greeting is just a click away.
+        </p>
+
+        <a href="create.html">Create Your Greeting →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            © 2026 Merry Moments. Made with ❤️ for the Christmas season.
+        </p>
+
+        <p>
+            Powered by <span>WEBNOVA</span>
+        </p>
+    </footer>
+
+</body>
+</html>

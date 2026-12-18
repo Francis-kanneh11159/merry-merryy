@@ -1,0 +1,444 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Wishes | Merry Moments 2026</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        body {
+            background: #052c21;
+            color: #fff;
+        }
+
+        .wishes-hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+            background:
+                radial-gradient(circle at top, #176443, transparent 65%),
+                linear-gradient(135deg, #052c21, #031b15);
+        }
+
+        .wishes-hero .eyebrow {
+            color: #e5bd61;
+            letter-spacing: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .wishes-hero h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            color: #f2d58b;
+            margin: 15px 0;
+        }
+
+        .wishes-hero p {
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e0e9e3;
+        }
+
+        .hero-decoration {
+            font-size: 35px;
+            margin-top: 25px;
+        }
+
+        .wishes-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 22px 80px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: #f2d58b;
+            font-size: 27px;
+        }
+
+        .section-heading p {
+            color: #c4d4ca;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0 40px;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            border: 1px solid #b68c3c;
+            border-radius: 30px;
+            background: transparent;
+            color: #f5e5b9;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #d5a943;
+            color: #092c20;
+            transform: translateY(-3px);
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .wish-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #104b35, #083523);
+            border: 1px solid #b68c3c55;
+            border-radius: 17px;
+            padding: 28px;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 30px #0003;
+            transition: transform .3s, border-color .3s;
+        }
+
+        .wish-card::before {
+            content: "✦";
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            font-size: 35px;
+            color: #d5a943;
+            opacity: .4;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px);
+            border-color: #e6c36b;
+        }
+
+        .wish-card .emoji {
+            font-size: 39px;
+            margin-bottom: 15px;
+        }
+
+        .wish-card h3 {
+            color: #f1d48b;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .wish-card p {
+            color: #e0e9e3;
+            line-height: 1.8;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .wish-card button {
+            margin-top: 23px;
+            padding: 12px;
+            background: linear-gradient(135deg, #d7b04f, #f1d58a);
+            color: #092c20;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .wish-card button:hover {
+            background: #fff0bc;
+            transform: scale(1.02);
+        }
+
+        .empty-message {
+            display: none;
+            text-align: center;
+            color: #f1d48b;
+            padding: 35px;
+        }
+
+        .bottom-message {
+            text-align: center;
+            margin-top: 65px;
+            padding: 35px 20px;
+            border: 1px solid #d5a94366;
+            border-radius: 15px;
+            background: #104b35;
+        }
+
+        .bottom-message h2 {
+            color: #f1d48b;
+        }
+
+        .bottom-message p {
+            color: #dce8df;
+            margin: 12px 0 20px;
+        }
+
+        .bottom-message a {
+            display: inline-block;
+            padding: 13px 24px;
+            background: #d5a943;
+            color: #092c20;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .wishes-hero {
+                padding: 55px 18px 40px;
+            }
+
+            .wishes-container {
+                padding: 35px 15px 60px;
+            }
+
+            .wish-card {
+                min-height: auto;
+            }
+
+            .filter-btn {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header> 
+    <header class="header">
+    <div class="navbar">
+
+        <a href="../index.html" class="logo">
+            Merry<span>Moments</span><small>2026</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="wishes.html" class="active">Wishes</a>
+            <a href="create.html">Create Greeting</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </div>
+</header>
+</header>
+
+<section class="wishes-hero">
+
+    <span class="eyebrow">Merry Moments 2026</span>
+
+    <h1>Christmas Wishes & Blessings</h1>
+
+    <p>
+        Sometimes the most beautiful gift is a few meaningful words.
+        Discover special messages to share love, happiness and blessings
+        with the people who matter.
+    </p>
+
+    <div class="hero-decoration">🎄 ✨ 🎁 ✨ 🎄</div>
+
+</section>
+
+<main class="wishes-container">
+
+    <div class="section-heading">
+        <h2>Explore Our Collection</h2>
+        <p>Choose a category and discover the perfect message.</p>
+    </div>
+
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">All Wishes</button>
+        <button class="filter-btn" data-filter="romantic">❤️ Romantic</button>
+        <button class="filter-btn" data-filter="family">👨‍👩‍👧 Family</button>
+        <button class="filter-btn" data-filter="friendship">🤝 Friendship</button>
+        <button class="filter-btn" data-filter="professional">💼 Professional</button>
+        <button class="filter-btn" data-filter="newyear">🎆 New Year</button>
+
+    </div>
+
+    <section class="wishes-grid" id="wishesGrid">
+
+        <article class="wish-card" data-category="romantic">
+            <div class="emoji">❤️</div>
+            <h3>Christmas Love</h3>
+            <p>My greatest Christmas gift is having you in my life. May our love continue to grow stronger with every passing day. Merry Christmas, my love!</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="romantic">
+            <div class="emoji">💑</div>
+            <h3>To My Special Person</h3>
+            <p>May your Christmas be as beautiful as your smile and as warm as the love you bring into my life. You make every season special.</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="family">
+            <div class="emoji">🏡</div>
+            <h3>Family Blessings</h3>
+            <p>May our home always be filled with laughter, peace, good health and endless blessings. Wishing everyone in the family a wonderful Christmas!</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="family">
+            <div class="emoji">🎁</div>
+            <h3>To My Parents</h3>
+            <p>Thank you for your endless love, sacrifices and guidance. May this Christmas bring you happiness, strength and countless blessings.</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="friendship">
+            <div class="emoji">🤝</div>
+            <h3>To My Best Friend</h3>
+            <p>Life is better with a friend like you. Thank you for the memories, laughter and support. May your Christmas be filled with happiness!</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="friendship">
+            <div class="emoji">🌟</div>
+            <h3>Friendship Forever</h3>
+            <p>May this season bring you everything your heart desires. I appreciate your friendship and wish you success, peace and joy. Merry Christmas!</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="professional">
+            <div class="emoji">💼</div>
+            <h3>Professional Greetings</h3>
+            <p>Wishing you and your team a joyful Christmas and a prosperous New Year. May the coming year bring continued growth and success.</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="professional">
+            <div class="emoji">🤝</div>
+            <h3>Business Appreciation</h3>
+            <p>Thank you for your trust and partnership throughout the year. We wish you a peaceful Christmas and continued success in the year ahead.</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="newyear">
+            <div class="emoji">🎆</div>
+            <h3>Happy New Year</h3>
+            <p>May the New Year open doors of opportunity, bring new achievements and fill your life with happiness, good health and success.</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+        <article class="wish-card" data-category="newyear">
+            <div class="emoji">🥂</div>
+            <h3>New Beginnings</h3>
+            <p>A new year means new opportunities and fresh beginnings. Leave behind yesterday's worries and step forward with courage and hope. Happy New Year!</p>
+            <button class="copy-btn">📋 Copy Wish</button>
+        </article>
+
+    </section>
+
+    <p class="empty-message" id="emptyMessage">
+        No wishes found in this category.
+    </p>
+
+    <section class="bottom-message">
+        <h2>Found the Perfect Words? ❤️</h2>
+        <p>Turn your favourite message into a beautiful Christmas greeting card.</p>
+        <a href="create.html">Create Your Greeting →</a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Merry Moments | Powered by WEBNOVA</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const wishCards = document.querySelectorAll(".wish-card");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const filter = button.dataset.filter;
+            let visibleCount = 0;
+
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            wishCards.forEach(card => {
+
+                const matches =
+                    filter === "all" || card.dataset.category === filter;
+
+                card.style.display = matches ? "flex" : "none";
+
+                if (matches) visibleCount++;
+
+            });
+
+            emptyMessage.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            const wishText =
+                button.closest(".wish-card").querySelector("p").textContent;
+
+            try {
+
+                await navigator.clipboard.writeText(wishText);
+                button.textContent = "✅ Copied!";
+
+            } catch (error) {
+
+                const textArea = document.createElement("textarea");
+                textArea.value = wishText;
+                document.body.appendChild(textArea);
+                textArea.select();
+
+                const copied = document.execCommand("copy");
+                textArea.remove();
+
+                button.textContent = copied
+                    ? "✅ Copied!"
+                    : "❌ Copy failed";
+
+            }
+
+            setTimeout(() => {
+                button.textContent = "📋 Copy Wish";
+            }, 2000);
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,622 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your Greeting | Merry Moments 2026</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+
+    <style>
+        body {
+            background: #052c21;
+            color: white;
+        }
+
+        /* HERO */
+
+        .creator-hero {
+            text-align: center;
+            padding: 65px 20px 45px;
+            background:
+                radial-gradient(circle at top, #176443, transparent 65%),
+                linear-gradient(135deg, #052c21, #031b15);
+        }
+
+        .creator-hero .eyebrow {
+            color: #e5bd61;
+            letter-spacing: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .creator-hero h1 {
+            color: #f2d58b;
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 15px 0;
+        }
+
+        .creator-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #dce8df;
+        }
+
+        /* MAIN CONTAINER */
+
+        .creator-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 45px 22px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            color: #f2d58b;
+            font-size: 27px;
+        }
+
+        .section-title p {
+            color: #c4d4ca;
+            margin-top: 8px;
+        }
+
+        /* TEMPLATE GALLERY */
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 55px;
+        }
+
+        .theme-option {
+            background: #0b3929;
+            border: 2px solid #b68c3c55;
+            border-radius: 14px;
+            padding: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-6px);
+            border-color: #d5a943;
+        }
+
+        .theme-option.selected {
+            border: 2px solid #f2d58b;
+            box-shadow: 0 0 20px #d5a94344;
+        }
+
+        .mini-card {
+            min-height: 165px;
+            border-radius: 9px;
+            padding: 15px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .mini-card span {
+            font-size: 35px;
+        }
+
+        .mini-card strong {
+            font-size: 14px;
+        }
+
+        .mini-card small {
+            font-size: 11px;
+            opacity: .85;
+        }
+
+        .theme-classic {
+            background: linear-gradient(145deg, #063d2b, #11744d);
+            color: white;
+        }
+
+        .theme-santa {
+            background: linear-gradient(145deg, #a60019, #ed3348);
+            color: white;
+        }
+
+        .theme-gold {
+            background: linear-gradient(145deg, #72500b, #d6a82d);
+            color: white;
+        }
+
+        .theme-winter {
+            background: linear-gradient(145deg, #123d68, #6bb6e8);
+            color: white;
+        }
+
+        .theme-love {
+            background: linear-gradient(145deg, #760b27, #d83b61);
+            color: white;
+        }
+
+        /* GENERATOR LAYOUT */
+
+        .generator-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .form-panel,
+        .preview-panel {
+            background: linear-gradient(145deg, #104b35, #083523);
+            border: 1px solid #b68c3c66;
+            border-radius: 17px;
+            padding: 28px;
+            box-shadow: 0 12px 30px #0003;
+        }
+
+        .panel-heading {
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #d5a94355;
+        }
+
+        .panel-heading h2 {
+            color: #f2d58b;
+            font-size: 23px;
+        }
+
+        .panel-heading p {
+            color: #c4d4ca;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* FORM */
+
+        .form-panel label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #f1d48b;
+            font-weight: 600;
+        }
+
+        .form-panel input,
+        .form-panel select,
+        .form-panel textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #b68c3c66;
+            border-radius: 8px;
+            background: #052c21;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-panel input:focus,
+        .form-panel select:focus,
+        .form-panel textarea:focus {
+            border-color: #f2d58b;
+            box-shadow: 0 0 8px #d5a94333;
+        }
+
+        .form-panel input::placeholder,
+        .form-panel textarea::placeholder {
+            color: #9fb5a8;
+        }
+
+        .form-panel select option {
+            background: #052c21;
+            color: white;
+        }
+
+        .form-panel textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #d7b04f, #f1d58a);
+            color: #092c20;
+        }
+
+        .secondary-btn {
+            background: #a91f34;
+            color: white;
+        }
+
+        .primary-btn:hover,
+        .secondary-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        .generate-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        /* CARD PREVIEW */
+
+        .greeting-card {
+            min-height: 440px;
+            padding: 40px 25px;
+            border-radius: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            border: 2px solid #ffffff44;
+            box-shadow: 0 10px 25px #0004;
+        }
+
+        .card-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .greeting-card h2 {
+            font-size: 30px;
+            margin-bottom: 22px;
+            color: inherit;
+        }
+
+        .greeting-card p {
+            max-width: 450px;
+            line-height: 1.9;
+            font-size: 15px;
+            color: inherit;
+        }
+
+        #cardSignature {
+            margin-top: 22px;
+            font-weight: bold;
+        }
+
+        .card-decoration {
+            font-size: 28px;
+            margin-top: 28px;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .preview-actions button {
+            flex: 1;
+        }
+
+        .preview-note {
+            text-align: center;
+            color: #c4d4ca;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* FOOTER CTA */
+
+        .creator-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding: 35px 20px;
+            background: #104b35;
+            border: 1px solid #d5a94366;
+            border-radius: 15px;
+        }
+
+        .creator-bottom h2 {
+            color: #f2d58b;
+        }
+
+        .creator-bottom p {
+            color: #dce8df;
+            margin-top: 10px;
+        }
+
+        @media(max-width: 850px) {
+            .generator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .creator-container {
+                padding: 30px 14px 60px;
+            }
+
+            .form-panel,
+            .preview-panel {
+                padding: 18px;
+            }
+
+            .greeting-card {
+                min-height: 380px;
+                padding: 25px 15px;
+            }
+
+            .greeting-card h2 {
+                font-size: 24px;
+            }
+
+            .preview-actions {
+                flex-direction: column;
+            }
+
+            .template-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+     <header class="header">
+    <div class="navbar">
+
+        <a href="../index.html" class="logo">
+            Merry<span>Moments</span><small>2026</small>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="wishes.html">Wishes</a>
+            <a href="create.html" class="active">Create Greeting</a>
+            <a href="about.html">About</a>
+        </nav>
+
+    </div>
+</header>
+</header>
+
+<section class="creator-hero">
+
+    <span class="eyebrow">Merry Moments 2026</span>
+
+    <h1>Create Something Beautiful 🎄</h1>
+
+    <p>
+        Turn your heartfelt words into beautiful Christmas greeting cards.
+        Choose a design, personalize your message and share happiness
+        with the people who matter.
+    </p>
+
+</section>
+
+<main class="creator-container">
+
+    <!-- TEMPLATE SELECTION -->
+
+    <section>
+
+        <div class="section-title">
+            <h2>Choose Your Card Design</h2>
+            <p>Explore our collection and select your favourite template.</p>
+        </div>
+
+        <div class="template-grid">
+
+            <button type="button"
+                class="theme-option selected"
+                data-theme="theme-classic"
+                aria-pressed="true">
+
+                <div class="mini-card theme-classic">
+                    <span>🎄</span>
+                    <strong>Classic Christmas</strong>
+                    <small>Traditional Green & Gold</small>
+                </div>
+
+            </button>
+
+            <button type="button"
+                class="theme-option"
+                data-theme="theme-santa"
+                aria-pressed="false">
+
+                <div class="mini-card theme-santa">
+                    <span>🎅</span>
+                    <strong>Santa Red</strong>
+                    <small>Christmas Red & White</small>
+                </div>
+
+            </button>
+
+            <button type="button"
+                class="theme-option"
+                data-theme="theme-gold"
+                aria-pressed="false">
+
+                <div class="mini-card theme-gold">
+                    <span>✨</span>
+                    <strong>Golden Christmas</strong>
+                    <small>Elegant Gold Design</small>
+                </div>
+
+            </button>
+
+            <button type="button"
+                class="theme-option"
+                data-theme="theme-winter"
+                aria-pressed="false">
+
+                <div class="mini-card theme-winter">
+                    <span>❄️</span>
+                    <strong>Winter Wonderland</strong>
+                    <small>Beautiful Winter Blue</small>
+                </div>
+
+            </button>
+
+            <button type="button"
+                class="theme-option"
+                data-theme="theme-love"
+                aria-pressed="false">
+
+                <div class="mini-card theme-love">
+                    <span>❤️</span>
+                    <strong>Christmas Love</strong>
+                    <small>Romantic Christmas</small>
+                </div>
+
+            </button>
+
+        </div>
+
+        <input type="hidden" id="cardTheme" value="theme-classic">
+
+    </section>
+
+    <!-- GREETING GENERATOR -->
+
+    <section class="generator-layout">
+
+        <div class="form-panel">
+
+            <div class="panel-heading">
+                <h2>✍️ Personalize Your Card</h2>
+                <p>Fill in the details below to create your greeting.</p>
+            </div>
+
+            <form id="greetingForm">
+
+                <label for="sender">Your Name</label>
+                <input
+                    type="text"
+                    id="sender"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="receiver">Recipient's Name</label>
+                <input
+                    type="text"
+                    id="receiver"
+                    placeholder="Who are you greeting?"
+                    required
+                >
+
+                <label for="category">Greeting Category</label>
+                <select id="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="Merry Christmas">Merry Christmas</option>
+                    <option value="Christmas Love">Christmas Love</option>
+                    <option value="Family Blessings">Family Blessings</option>
+                    <option value="Christmas Friendship">Christmas Friendship</option>
+                    <option value="Happy New Year">Happy New Year</option>
+                </select>
+
+                <label for="message">Your Personal Message</label>
+                <textarea
+                    id="message"
+                    placeholder="Write something beautiful..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-btn generate-button">
+                    ✨ Generate My Greeting Card
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- CARD PREVIEW -->
+
+        <div class="preview-panel">
+
+            <div class="panel-heading">
+                <h2>🎁 Your Greeting Card</h2>
+                <p>Your personalized card will appear below.</p>
+            </div>
+
+            <div class="greeting-card theme-classic" id="greetingCard">
+
+                <div class="card-icon">🎄</div>
+
+                <h2 id="cardTitle">Merry Christmas</h2>
+
+                <p id="cardMessage">
+                    Your special greeting will appear here.
+                </p>
+
+                <p id="cardSignature">With love ❤️</p>
+
+                <div class="card-decoration">
+                    ✨ 🎁 ✨
+                </div>
+
+            </div>
+
+            <div class="preview-actions">
+
+                <button type="button" class="secondary-btn" id="shareBtn">
+                    📲 Share Greeting
+                </button>
+
+                <button type="button" class="primary-btn" id="downloadBtn">
+                    📥 Download Card
+                </button>
+
+            </div>
+
+            <p class="preview-note">
+                Your greeting card can be downloaded as a PNG image.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="creator-bottom">
+
+        <h2>Spread the Christmas Happiness ❤️</h2>
+
+        <p>
+            A beautiful message can make someone's entire day.
+            Create a greeting and share the joy!
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Merry Moments | Powered by WEBNOVA</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="../js/greeting.js"></script>
+
+</body>
+</html>
